@@ -14,7 +14,6 @@
 </head>
 <body>
 
-<!-- ===================== NAV ===================== -->
 <nav class="nav" role="navigation" aria-label="Main navigation">
     <div class="container">
         <div class="nav__inner">
@@ -39,10 +38,8 @@
     <a href="gra.html"     class="nav__link">Game</a>
 </div>
 
-<!-- ===================== MAIN ===================== -->
 <main class="main">
 
-    <!-- HERO -->
     <section class="hero" aria-labelledby="books-heading">
         <div class="container container--text">
             <p class="hero__label">Reading</p>
@@ -50,14 +47,15 @@
                 My Library<span class="accent-dot"></span>
             </h1>
             <p class="hero__sub">
-                I track every book I read in a personal database —
-                what I read, when, and how it compares to previous years.
+                I track every book I read in a personal database.
+                What I read, when, and how it compares to previous years.
                 Below is a live view of that data.
             </p>
+            <div class="hero__actions">
+                <a href="https://docs.google.com/spreadsheets/d/1lSSgmST1juLddhvuacDTr8FNGvONmJE8qJP8bpnF3zE/edit?usp=sharing" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Link to spreadsheet</a>            </div>
         </div>
     </section>
 
-    <!-- QUICK STATS (live) -->
     <section class="section" aria-labelledby="stats-heading">
         <div class="container">
             <div class="section__header">
@@ -73,7 +71,6 @@
         </div>
     </section>
 
-    <!-- READING ACTIVITY HEATMAP (live) -->
     <section class="section" aria-labelledby="activity-heading">
         <div class="container">
             <div class="section__header">
@@ -90,7 +87,6 @@
         </div>
     </section>
 
-    <!-- YEARLY CHART -->
     <section class="section" aria-labelledby="chart-heading">
         <div class="container">
             <div class="section__header">
@@ -102,7 +98,6 @@
         </div>
     </section>
 
-    <!-- TOP PICKS (static — fill in your descriptions below) -->
     <section class="section" aria-labelledby="picks-heading">
         <div class="container">
             <div class="section__header">
@@ -112,7 +107,6 @@
             </div>
             <div class="picks-grid">
 
-                <!-- 1 -->
                 <article class="pick-card">
                     <div class="pick-card__cover-placeholder"><span><img src="media/okładki/jakprzestacsiemartwicizaczaczyc_dalecarnegie.jpg"></span></div>
                     <div class="pick-card__body">
@@ -123,7 +117,6 @@
                     </div>
                 </article>
 
-                <!-- 2 -->
                 <article class="pick-card">
                     <div class="pick-card__cover-placeholder"><span><img src="media/okładki/stevejobs_walterisaacson.jpg"></span></div>
                     <div class="pick-card__body">
@@ -134,7 +127,6 @@
                     </div>
                 </article>
 
-                <!-- 3 -->
                 <article class="pick-card">
                     <div class="pick-card__cover-placeholder"><span><img src="media/okładki/mitnormalnosci_gabormate.jpg"></span></div>
                     <div class="pick-card__body">
@@ -145,7 +137,6 @@
                     </div>
                 </article>
 
-                <!-- 4 -->
                 <article class="pick-card">
                     <div class="pick-card__cover-placeholder"><span><img src="media/okładki/millionairefastlane_mjdemarco.jpg"></span></div>
                     <div class="pick-card__body">
@@ -156,7 +147,6 @@
                     </div>
                 </article>
 
-                <!-- 5 -->
                 <article class="pick-card">
                     <div class="pick-card__cover-placeholder"><span><img src="media/okładki/finansowaforteca_marciniwuc.jpg"></span></div>
                     <div class="pick-card__body">
@@ -167,7 +157,6 @@
                     </div>
                 </article>
 
-                <!-- 6 -->
                 <article class="pick-card">
                     <div class="pick-card__cover-placeholder"><span><img src="media/okładki/psychologiapieniedzy_morganhousel.jpg"></span></div>
                     <div class="pick-card__body">
@@ -178,7 +167,6 @@
                     </div>
                 </article>
 
-                <!-- 7 -->
                 <article class="pick-card">
                     <div class="pick-card__cover-placeholder"><span><img src="media/okładki/nicmnieniezlamie_davidgoggins.jpg"></span></div>
                     <div class="pick-card__body">
@@ -189,7 +177,6 @@
                     </div>
                 </article>
 
-                <!-- 8 -->
                 <article class="pick-card">
                     <div class="pick-card__cover-placeholder"><span><img src="media/okładki/the5_tomaskarwatka.jpg"></span></div>
                     <div class="pick-card__body">
@@ -200,7 +187,6 @@
                     </div>
                 </article>
 
-                <!-- 9 -->
                 <article class="pick-card">
                     <div class="pick-card__cover-placeholder"><span><img src="media/okładki/thewinnereffect.jpg"></span></div>
                     <div class="pick-card__body">
@@ -215,7 +201,6 @@
         </div>
     </section>
 
-    <!-- ALL BOOKS (live) -->
     <section class="section" aria-labelledby="allbooks-heading">
         <div class="container">
             <div class="section__header">
@@ -242,7 +227,6 @@
         </div>
     </section>
 
-    <!-- WISHLIST (live) -->
     <section class="section" aria-labelledby="wishlist-heading">
         <div class="container">
             <div class="section__header">
@@ -261,7 +245,6 @@
 
 </main>
 
-<!-- ===================== FOOTER ===================== -->
 <footer class="footer">
     <div class="container">
         <div class="footer__inner">
@@ -273,55 +256,59 @@
 
 <script src="script.js"></script>
 <script>
-    /* ============================================================
-       BOOKS PAGE — DATA LAYER
-       Podmień SHEET_ID na ID swojego arkusza Google Sheets
-       Każda zakładka ma osobny GID (znajdziesz go w URL arkusza)
-    ============================================================ */
-
     const SHEET_ID   = '1lSSgmST1juLddhvuacDTr8FNGvONmJE8qJP8bpnF3zE';
 
-    // GID każdej zakładki — sprawdź w URL gdy jesteś na danej zakładce
-    // Format: .../edit#gid=XXXXXXXXX
     const GIDS = {
         funStats:  '1768704100',  // zakładka "fun stats"
-        biblioteka:'1680415222',  // zakładka "Biblioteka" — przeczytane + wishlists
+        biblioteka:'1680415222',  // zakładka "Biblioteka"
     };
-    // Empik i Amazon są w tej samej zakładce co Biblioteka
-    // Kolumny hardkodowane: Empik=20,21,22 | Amazon=26,27,28
 
-    // URL do pobrania CSV z Google Sheets (arkusz musi być publiczny)
     const csvUrl = (gid) =>
         `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${gid}`;
 
-    /* ── CSV parser ── */
     function parseCSV(text) {
         const rows = [];
         let row = [], cell = '', inQ = false;
         for (let i = 0; i < text.length; i++) {
             const c = text[i];
-            if (c === '"') { inQ = !inQ; continue; }
-            if (c === ',' && !inQ) { row.push(cell.trim()); cell = ''; continue; }
-            if ((c === '\n' || c === '\r') && !inQ) {
+
+            if (c === '"') {
+                inQ = !inQ;
+                continue;
+            }
+
+            if (c === ',' && !inQ) {
+                row.push(cell.trim());
+                cell = '';
+                continue;
+            }
+
+            if ((c === '\n' || c === '\r') && !inQ)
+            {
                 if (c === '\r' && text[i+1] === '\n') i++;
-                row.push(cell.trim()); rows.push(row); row = []; cell = '';
+
+                row.push(cell.trim());
+                rows.push(row);
+                row = [];
+                cell = '';
                 continue;
             }
             cell += c;
         }
-        if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
+        if (cell || row.length) {
+            row.push(cell.trim());
+            rows.push(row); }
         return rows;
     }
 
     async function fetchCSV(gid) {
         const res = await fetch(csvUrl(gid));
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+            ;
         return parseCSV(await res.text());
     }
 
-    /* ──────────────────────────────────────────
-       1. QUICK STATS + HEATMAP — fun stats sheet
-    ────────────────────────────────────────── */
     async function loadFunStats() {
         const rows = await fetchCSV(GIDS.funStats);
 
@@ -331,15 +318,15 @@
 
         for (const row of rows) {
             const yr = parseInt(row[0]);
-            // Tylko wiersze gdzie col[0] to rok 2020-2030, bez duplikatów
+
             if (isNaN(yr) || yr < 2020 || yr > 2030) continue;
+
             if (seenYears.has(yr)) continue;
 
             const monthly = months.map((_, i) => parseInt(row[i + 1]) || 0);
             const sumOfMonths = monthly.reduce((a, b) => a + b, 0);
             const colTotal = parseInt(row[13]);
 
-            // Odrzuć wiersze skumulowane — ich suma kolumn != col[13]
             if (!isNaN(colTotal) && Math.abs(colTotal - sumOfMonths) > 2) continue;
 
             const total = !isNaN(colTotal) ? colTotal : sumOfMonths;
@@ -357,7 +344,6 @@
         const allMonths = years.flatMap(y => y.monthly);
         const avgMonth  = (allTotal / allMonths.filter(v => v > 0).length).toFixed(1);
 
-        // Stats cards
         document.getElementById('statsGrid').innerHTML = `
         <div class="stat-card">
           <div class="stat-card__value">${allTotal}<span>+</span></div>
@@ -414,17 +400,25 @@
         buildYearlyChart(years);
     }
 
-    /* ──────────────────────────────────────────
-       YEARLY CHART
-    ────────────────────────────────────────── */
     function buildYearlyChart(years) {
         const ctx = document.getElementById('yearlyChart');
         if (!ctx || !years.length) return;
+
+        const rootStyles = getComputedStyle(document.documentElement);
+        const colorAccent = rootStyles.getPropertyValue('--clr-accent').trim();
+        const colorAccentHover = rootStyles.getPropertyValue('--clr-accent-hover').trim();
+        const colorBorderHover = rootStyles.getPropertyValue('--clr-border-hover').trim();
+        const colorTextPrimary = rootStyles.getPropertyValue('--clr-text-primary').trim();
+        const colorTextSecondary = rootStyles.getPropertyValue('--clr-text-secondary').trim();
+        const colorSurface = rootStyles.getPropertyValue('--clr-surface').trim();
+        const colorBorder = rootStyles.getPropertyValue('--clr-border').trim();
+
         const labels = years.map(y => String(y.year));
         const data   = years.map(y => y.total);
         const max    = Math.max(...data);
         const currentYear = new Date().getFullYear();
-        const barColors = years.map(y => y.year === currentYear ? '#c0392b' : '#e8a09a');
+
+        const barColors = years.map(y => y.year === currentYear ? colorAccent : colorBorderHover);
 
         new Chart(ctx, {
             type: 'bar',
@@ -434,7 +428,7 @@
                     label: 'Books read',
                     data,
                     backgroundColor: barColors,
-                    hoverBackgroundColor: years.map(() => '#a93226'),
+                    hoverBackgroundColor: colorAccentHover,
                     borderRadius: 4,
                     borderSkipped: false,
                 }]
@@ -445,9 +439,9 @@
                 plugins: {
                     legend: { display: false },
                     tooltip: {
-                        backgroundColor: '#111110',
-                        titleColor: '#fafaf9',
-                        bodyColor: '#a3a39e',
+                        backgroundColor: colorTextPrimary,
+                        titleColor: colorSurface,
+                        bodyColor: colorBorder,
                         padding: 12,
                         cornerRadius: 8,
                         callbacks: {
@@ -459,12 +453,20 @@
                     x: {
                         grid: { display: false },
                         border: { display: false },
-                        ticks: { color: '#a3a39e', font: { family: "'DM Sans', sans-serif", size: 13 } }
+                        ticks: {
+                            color: colorTextSecondary,
+                            font: { family: "'DM Sans', sans-serif", size: 13 }
+                        }
                     },
                     y: {
-                        grid: { color: '#e8e8e4' },
+                        grid: { color: colorBorder },
                         border: { display: false },
-                        ticks: { color: '#a3a39e', font: { family: "'DM Sans', sans-serif", size: 12 }, stepSize: 10, maxTicksLimit: 6 },
+                        ticks: {
+                            color: colorTextSecondary,
+                            font: { family: "'DM Sans', sans-serif", size: 12 },
+                            stepSize: 10,
+                            maxTicksLimit: 6
+                        },
                         suggestedMax: max + Math.ceil(max * 0.15),
                         beginAtZero: true,
                     }
@@ -474,10 +476,6 @@
         });
     }
 
-    /* ──────────────────────────────────────────
-       2. ALL BOOKS — Biblioteka sheet
-       Kolumny: 2=Lp, 3=Nazwa, 4=Autor, 5=LC-Średnia
-    ────────────────────────────────────────── */
     async function loadBiblioteka() {
         const rows = await fetchCSV(GIDS.biblioteka);
         const books = [];
@@ -490,13 +488,12 @@
             books.push({ lp, title, author: author || '—' });
         }
 
-        // Sort by lp
         books.sort((a, b) => a.lp - b.lp);
 
         const list = document.getElementById('booksList');
         const countEl = document.getElementById('booksCount');
 
-        const PREVIEW = 10; // ile książek widać domyślnie
+        const PREVIEW = 10;
         let expanded = false;
         let currentData = books;
 
@@ -508,7 +505,6 @@
                 return;
             }
 
-            // Czy pokazujemy wszystkie czy tylko preview?
             const isExpanded = forceExpand !== undefined ? forceExpand : expanded;
             const visible = isExpanded ? data : data.slice(0, PREVIEW);
 
@@ -521,7 +517,6 @@
             </div>
           </div>`).join('');
 
-            // Przycisk expand / collapse
             const hasMore = data.length > PREVIEW;
             const btnWrap = document.getElementById('booksExpandWrap');
             if (hasMore) {
@@ -541,22 +536,21 @@
 
         render(books);
 
-        // Search — przy wyszukiwaniu zawsze pokaż wszystkie wyniki
         document.getElementById('booksSearch').addEventListener('input', e => {
             const q = e.target.value.toLowerCase();
             const filtered = books.filter(b =>
                 b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
             );
-            expanded = true; // przy wyszukiwaniu pokaż wszystkie
+            expanded = true;
             render(filtered, true);
         });
     }
 
-    /* ──────────────────────────────────────────
-       3. WISHLISTS — same Biblioteka sheet
+    /*
        Empik:  col 20=Lp, 21=Tytuł, 22=Autor
        Amazon: col 26=Lp, 27=Tytuł, 28=Autor
-    ────────────────────────────────────────── */
+    */
+
     async function loadWishlists() {
         const rows = await fetchCSV(GIDS.biblioteka);
 
@@ -564,12 +558,11 @@
         const amazon = [];
 
         for (const row of rows) {
-            // Empik — kolumna 20 = Lp
             const eLp = parseInt(row[20]);
+
             if (!isNaN(eLp) && row[21]) {
                 empik.push({ lp: eLp, title: row[21], author: row[22] || '' });
             }
-            // Amazon — kolumna 26 = Lp
             const aLp = parseInt(row[26]);
             if (!isNaN(aLp) && row[27]) {
                 amazon.push({ lp: aLp, title: row[27], author: row[28] || '' });
@@ -579,7 +572,7 @@
         empik.sort((a,b) => a.lp - b.lp);
         amazon.sort((a,b) => a.lp - b.lp);
 
-        const PREVIEW = 20; // ile elementów widać przed rozwinięciem
+        const PREVIEW = 20;
         let expanded = false;
 
         const renderList = (items, isExpanded) => {
@@ -608,7 +601,6 @@
             </div>
             `;
 
-            // Dodanie przycisku na dole, jeśli jest więcej niż 20 książek (grid-column: 1 / -1 rozciąga go na obie kolumny)
             if (hasMore) {
                 html += `
                 <div style="grid-column: 1 / -1; margin-top: var(--space-4); text-align: center;">
@@ -621,7 +613,6 @@
 
             document.getElementById('wishlistSection').innerHTML = html;
 
-            // Obsługa kliknięcia przycisku
             if (hasMore) {
                 document.getElementById('wishlistExpandBtn').addEventListener('click', () => {
                     expanded = !expanded;
@@ -633,7 +624,6 @@
         renderWishlists();
     }
 
-    /* ── INIT — uruchom wszystko równolegle ── */
     Promise.all([
         loadFunStats().catch(e => {
             console.error('Stats error:', e);

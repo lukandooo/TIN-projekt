@@ -20,7 +20,6 @@ var highScore = 0;
 var gameOver = false;
 var gameStarted = false;
 
-// Elementy retro UI
 var scoreDisplay;
 var highScoreDisplay;
 var statusDisplay;
@@ -35,7 +34,6 @@ window.onload = function() {
     highScoreDisplay = document.getElementById("highScoreDisplay");
     statusDisplay    = document.getElementById("statusDisplay");
 
-    // Wczytaj highscore z localStorage jeśli dostępny
     highScore = parseInt(localStorage.getItem("snakeHighScore")) || 0;
     updateUI();
 
@@ -46,16 +44,14 @@ window.onload = function() {
 
 function update() {
     if (gameOver) return;
-    if (!gameStarted) return; // czekaj na pierwszy ruch
+    if (!gameStarted) return;
 
     context.fillStyle = "black";
     context.fillRect(0, 0, board.width, board.height);
 
-    // Jedzenie — czerwone
     context.fillStyle = "#c0392b";
     context.fillRect(foodX, foodY, blockSize - 1, blockSize - 1);
 
-    // Zjedzenie jedzenia
     if (snakeX === foodX && snakeY === foodY) {
         snakeBody.push([foodX, foodY]);
         placeFood();
@@ -67,7 +63,6 @@ function update() {
         updateUI();
     }
 
-    // Przesuń ciało
     for (let i = snakeBody.length - 1; i > 0; i--) {
         snakeBody[i] = snakeBody[i - 1];
     }
@@ -75,27 +70,22 @@ function update() {
         snakeBody[0] = [snakeX, snakeY];
     }
 
-    // Nowa pozycja głowy
     snakeX += velocityX * blockSize;
     snakeY += velocityY * blockSize;
 
-    // Rysuj ciało
     context.fillStyle = "#e8e8e4";
     for (let i = 0; i < snakeBody.length; i++) {
         context.fillRect(snakeBody[i][0], snakeBody[i][1], blockSize - 1, blockSize - 1);
     }
 
-    // Rysuj głowę (jaśniejsza)
     context.fillStyle = "#ffffff";
     context.fillRect(snakeX, snakeY, blockSize - 1, blockSize - 1);
 
-    // Kolizja ze ścianą
     if (snakeX < 0 || snakeX >= cols * blockSize || snakeY < 0 || snakeY >= rows * blockSize) {
         endGame();
         return;
     }
 
-    // Kolizja z ciałem
     for (let i = 0; i < snakeBody.length; i++) {
         if (snakeX === snakeBody[i][0] && snakeY === snakeBody[i][1]) {
             endGame();
@@ -111,7 +101,6 @@ function endGame() {
         statusDisplay.classList.remove("active");
         statusDisplay.classList.add("dead");
     }
-    // Komunikat na canvas
     context.fillStyle = "rgba(0,0,0,0.75)";
     context.fillRect(0, 0, board.width, board.height);
     context.fillStyle = "#c0392b";
@@ -135,7 +124,6 @@ function changeDirection(e) {
         e.preventDefault();
     }
 
-    // Restart po game over
     if (gameOver) {
         restartGame();
         return;
@@ -181,7 +169,6 @@ function restartGame() {
     updateUI();
     placeFood();
 
-    // Wyczyść canvas
     context.fillStyle = "black";
     context.fillRect(0, 0, board.width, board.height);
 }
